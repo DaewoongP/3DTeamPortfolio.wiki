@@ -99,6 +99,8 @@ CRigidBody::RIGIDBODYDESC RigidBodyDesc;
 RigidBodyDesc.isStatic = ;
 RigidBodyDesc.isTrigger = ;
 RigidBodyDesc.vInitPosition = ;
+RigidBodyDesc.vInitRotation = ;
+RigidBodyDesc.vOffsetPosition = ;
 RigidBodyDesc.vOffsetRotation = ;
 RigidBodyDesc.fStaticFriction = ;
 RigidBodyDesc.fDynamicFriction = ;
