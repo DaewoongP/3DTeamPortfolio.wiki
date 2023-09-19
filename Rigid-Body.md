@@ -98,6 +98,7 @@ RigidBodyDesc.eConstraintFlag = CRigidBody::All; // 전부 제한 (권장하지 
 CRigidBody::RIGIDBODYDESC RigidBodyDesc;
 RigidBodyDesc.isStatic = ;
 RigidBodyDesc.isTrigger = ;
+RigidBodyDesc.isGravity = ;
 RigidBodyDesc.vInitPosition = ;
 RigidBodyDesc.vInitRotation = ;
 RigidBodyDesc.vOffsetPosition = ;
