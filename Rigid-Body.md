@@ -92,3 +92,32 @@ RigidBodyDesc.eConstraintFlag = CRigidBody::RotX | CRigidBody::RotZ; // X,Z 축 
 RigidBodyDesc.eConstraintFlag = CRigidBody::TransX | CRigidBody::TransY; // X,Y 방향 이동 제한
 RigidBodyDesc.eConstraintFlag = CRigidBody::All; // 전부 제한 (권장하지 않습니다.)
 ```
+
+## 복붙용 코드
+```c++
+CRigidBody::RIGIDBODYDESC RigidBodyDesc;
+RigidBodyDesc.isStatic = ;
+RigidBodyDesc.isTrigger = ;
+RigidBodyDesc.vInitPosition = ;
+RigidBodyDesc.vOffsetRotation = ;
+RigidBodyDesc.fStaticFriction = ;
+RigidBodyDesc.fDynamicFriction = ;
+RigidBodyDesc.fRestitution = ;
+PxCapsuleGeometry MyGeometry = ;
+// PxCapsuleGeometry(0.5f, 1.f);
+// PxSphereGeometry MyGeometry = PxSphereGeometry(1.f);
+// PxBoxGeometry MyGeometry = PxBoxGeometry(0.5f, 0.5f, 0.5f);
+RigidBodyDesc.pGeometry = &MyGeometry;
+RigidBodyDesc.eConstraintFlag = ;
+RigidBodyDesc.vDebugColor = ;
+RigidBodyDesc.pOwnerObject = this;
+lstrcpy(RigidBodyDesc.szCollisionTag, TEXT(""));
+
+/* Com_RigidBody */
+if (FAILED(CComposite::Add_Component(LEVEL_STATIC, TEXT("Prototype_Component_RigidBody"),
+    TEXT("Com_RigidBody"), reinterpret_cast<CComponent**>(&), &RigidBodyDesc)))
+{
+    "Failed ~~ Add_Component : (Com_RigidBody)");
+    return E_FAIL;
+}
+```
