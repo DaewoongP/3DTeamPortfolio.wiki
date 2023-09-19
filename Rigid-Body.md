@@ -115,9 +115,9 @@ lstrcpy(RigidBodyDesc.szCollisionTag, TEXT(""));
 
 /* Com_RigidBody */
 if (FAILED(CComposite::Add_Component(LEVEL_STATIC, TEXT("Prototype_Component_RigidBody"),
-    TEXT("Com_RigidBody"), reinterpret_cast<CComponent**>(&), &RigidBodyDesc)))
+    TEXT("Com_RigidBody"), reinterpret_cast<CComponent**>(&변수이름), &RigidBodyDesc)))
 {
-    "Failed ~~ Add_Component : (Com_RigidBody)");
+    메세지 박스 대입
     return E_FAIL;
 }
 ```
