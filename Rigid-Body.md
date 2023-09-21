@@ -16,6 +16,8 @@ _float fDynamicFriction = { 0.f };
 _float fRestitution = { 0.f };
 PxGeometry* pGeometry = { nullptr };
 _uint eConstraintFlag;
+COLLISIONFLAG eThisCollsion;
+PxU32 eCollisionFlag;
 _float4	vDebugColor = _float4(0.f, 1.f, 0.f, 1.f);
 ```
 
@@ -33,6 +35,8 @@ _float4	vDebugColor = _float4(0.f, 1.f, 0.f, 1.f);
 - vRestitution : 리지드바디가 다른 리지드바디와 충돌하였을때 얼마나 튕겨나가는지(탄성)에 대한 값입니다. (0 ~ 1, 증가할수록 탄성이 심해짐.)
 - pGeometry : 리지드바디의 모양을 설정하는 값입니다. (PxCapsuleGeometry, PxSphereGeometry, PxBoxGeometry ... 등)
 - eConstraintFlag : 리지드바디의 움직임을 제한하는 값입니다 (아래에서 상세 서술)
+- eThisCollsion : 리지드바디의 충돌 함수가 처리 될 객체의 플래그값 (플래그 아래에서 추가 서술)
+- eCollisionFlag : 다른 리지드바디의 ThisCollision과 충돌하고 싶은 플래그값.
 - vDebugColor : 디버깅 환경에서 리지드바디의 색을 결정합니다.
 
 
@@ -54,6 +58,8 @@ RigidBodyDesc.eConstraintFlag = CRigidBody::AllRot; // 움직임을 제한할 �
 RigidBodyDesc.vDebugColor = _float4(0.f, 1.f, 0.f, 1.f); // 디버그 컬러
 RigidBodyDesc.pOwnerObject = this; // 디스포인터 넣어주셔야 안터집니다 !!
 strcpy_s(RigidBodyDesc.szCollisionTag, MAX_PATH, "충돌 판단을 위한 CollisionTag입니다. 여기에 값을 대입하시면 다른 콜라이더에서 이 태그값을 통해 판단이 가능합니다.");
+RigidBodyDesc.eThisCollsion = COL_PLAYER; // 내 콜리전 플래그
+RigidBodyDesc.eCollisionFlag = COL_ENEMY | COL_MAGIC | COL...~; // 상대 콜리전 플래그
 
 /* Com_RigidBody */
 if (FAILED(CComposite::Add_Component(LEVEL_STATIC, TEXT("Prototype_Component_RigidBody"),
@@ -93,6 +99,28 @@ RigidBodyDesc.eConstraintFlag = CRigidBody::TransX | CRigidBody::TransY; // X,Y 
 RigidBodyDesc.eConstraintFlag = CRigidBody::All; // 전부 제한 (권장하지 않습니다.)
 ```
 
+## COLLISIONFLAG
+- 충돌을 누구와 할지 처리하는 플래그입니다.
+- 아래 Enum 헤더 파일에 추가할 플래그를 넣어주시면 됩니다(ex. COL_MAGIC 등등)
+- 최대치인 4byte (32비트) 까지 가능하지만 안정성을 위해 29개 까지 제한하였습니다.
+```c++
+// Engine_Enum.h
+enum COLLISIONFLAG
+{
+	COL_PLAYER = 1 << 0,
+	COL_ENEMY = 1 << 1,
+
+	// ... 계속 추가해주시면 됩니다!!
+
+	COL_TEST = 1 << 29, // 충돌 가능한 최대치입니다.
+			// 이 TEST를 지우고 추가하실때는 저한테 말씀해주세요
+
+
+	COL_ALL = (1 << 30) - 1, // 다른 모든 객체와 충돌
+};
+```
+
+
 ## 복붙용 코드
 ```c++
 CRigidBody::RIGIDBODYDESC RigidBodyDesc;
@@ -112,6 +140,8 @@ PxCapsuleGeometry MyGeometry = ;
 // PxBoxGeometry MyGeometry = PxBoxGeometry(0.5f, 0.5f, 0.5f);
 RigidBodyDesc.pGeometry = &MyGeometry;
 RigidBodyDesc.eConstraintFlag = ;
+RigidBodyDesc.eThisCollsion = ;
+RigidBodyDesc.eCollisionFlag = ;
 RigidBodyDesc.vDebugColor = ;
 RigidBodyDesc.pOwnerObject = this;
 strcpy_s(RigidBodyDesc.szCollisionTag, MAX_PATH, 태그값을 넣어주세요);
