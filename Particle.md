@@ -2,11 +2,12 @@
 # 이미지
 
 ### 헤더 파일
-```
+```c++
 BEGIN(Engine)
 class CParticleSystem;
 END
 ```
+
 ```
 {
    CParticleSystem* m_pMisc_Dust01Effect;
