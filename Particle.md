@@ -1,6 +1,19 @@
 
 # 이미지
 
+### 헤더 파일
+```
+BEGIN(Engine)
+class CParticleSystem;
+END
+```
+```
+{
+   CParticleSystem* m_pMisc_Dust01Effect;
+}
+```
+---
+
 ### Add_Component
 ```
 	FAILED_CHECK_RETURN(CComposite::Add_Component(LEVEL_STATIC, TEXT("Prototype_GameObject_Misc_Dust01"),
