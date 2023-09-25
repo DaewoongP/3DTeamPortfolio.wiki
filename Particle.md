@@ -2,7 +2,7 @@
 # 이미지
 
 ## Dust01
-### Add_Component
+- Add_Component
 ```c++
 FAILED_CHECK_RETURN(CComposite::Add_Component(LEVEL_STATIC, TEXT("Prototype_GameObject_Misc_Dust01_Particle"),
     TEXT("Com_Misc_Dust01"), reinterpret_cast<CComponent**>(&/*Particle Name*/)), E_FAIL);
