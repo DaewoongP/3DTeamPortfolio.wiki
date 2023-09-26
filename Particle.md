@@ -2,3 +2,6 @@
 
 ![Dust01](https://github.com/DaewoongP/3DTeamPortfolio/assets/125209119/bd15b369-0d72-4bf5-84f1-c8e106dcbad4)
 ---
+
+## RockChunksRough
+![RockChunksRough](https://github.com/DaewoongP/3DTeamPortfolio/assets/125209119/2c4a569f-bf31-425e-acbb-47d4f22bb69a)
