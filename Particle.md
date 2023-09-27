@@ -1,4 +1,5 @@
 ## Dust01
+-- 예시코드
 ```c++
 BEGININSTANCE;
     pGameInstance->Play_Particle(TEXT("Particle_Dust01"), /* Input Position for Playing */);
@@ -8,4 +9,11 @@ ENDINSTANCE;
 ---
 
 ## RockChunksRough
+- 예시코드
+```c++
+BEGININSTANCE;
+    pGameInstance->Play_Particle(TEXT("Particle_Dust01"), /* Input Position for Playing */);
+ENDINSTANCE;
+```
+- 이미지
 ![RockChunksRough](https://github.com/DaewoongP/3DTeamPortfolio/assets/125209119/2c4a569f-bf31-425e-acbb-47d4f22bb69a)
