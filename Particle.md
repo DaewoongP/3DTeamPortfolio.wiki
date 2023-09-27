@@ -5,7 +5,8 @@ BEGININSTANCE;
     pGameInstance->Play_Particle(TEXT("Particle_Dust01"), /* Input Position for Playing */);
 ENDINSTANCE;
 ```
-- 이미지\n
+- 이미지
+
 ![Dust01](https://github.com/DaewoongP/3DTeamPortfolio/assets/125209119/bd15b369-0d72-4bf5-84f1-c8e106dcbad4)
 ---
 
