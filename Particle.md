@@ -1,5 +1,5 @@
 ## Dust01
--- 예시코드
+- 예시코드
 ```c++
 BEGININSTANCE;
     pGameInstance->Play_Particle(TEXT("Particle_Dust01"), /* Input Position for Playing */);
