@@ -10,6 +10,18 @@ ENDINSTANCE;
 ![Dust01](https://github.com/DaewoongP/3DTeamPortfolio/assets/125209119/bd15b369-0d72-4bf5-84f1-c8e106dcbad4)
 ---
 
+## Dust02
+- 예시코드
+```c++
+BEGININSTANCE;
+    pGameInstance->Play_Particle(TEXT("Particle_Dust02"), /* Input Position for Playing */);
+ENDINSTANCE;
+```
+- 이미지
+
+![Dust02](https://github.com/DaewoongP/3DTeamPortfolio/assets/125209119/55b70a65-4f35-49f8-b96e-a070f912662b)
+---
+
 ## RockChunksRough
 - 예시코드
 ```c++
