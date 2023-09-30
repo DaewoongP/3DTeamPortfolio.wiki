@@ -19,6 +19,7 @@ _uint eConstraintFlag;
 COLLISIONFLAG eThisCollsion;
 PxU32 eCollisionFlag;
 _float4	vDebugColor = _float4(0.f, 1.f, 0.f, 1.f);
+void*	pCollisionData = { nullptr };
 ```
 
 - szCollisionTag : 충돌했을시 상대객체에 전달해주기위한 태그값입니다.
@@ -38,7 +39,7 @@ _float4	vDebugColor = _float4(0.f, 1.f, 0.f, 1.f);
 - eThisCollsion : 리지드바디의 충돌 함수가 처리 될 객체의 플래그값 (플래그 아래에서 추가 서술)
 - eCollisionFlag : 다른 리지드바디의 ThisCollision과 충돌하고 싶은 플래그값.
 - vDebugColor : 디버깅 환경에서 리지드바디의 색을 결정합니다.
-
+- pCollisionData : 충돌했을때 상대 Collision함수에서 받을 데이터를 결정합니다.
 
 ## 생성 예시 코드
 ```c++
@@ -60,7 +61,7 @@ RigidBodyDesc.pOwnerObject = this; // 디스포인터 넣어주셔야 안터집�
 strcpy_s(RigidBodyDesc.szCollisionTag, MAX_PATH, "충돌 판단을 위한 CollisionTag입니다. 여기에 값을 대입하시면 다른 콜라이더에서 이 태그값을 통해 판단이 가능합니다.");
 RigidBodyDesc.eThisCollsion = COL_PLAYER; // 내 콜리전 플래그
 RigidBodyDesc.eCollisionFlag = COL_ENEMY | COL_MAGIC | COL...~; // 상대 콜리전 플래그
-
+RigidBodyDesc.pCollisionData = MyDataDesc;
 /* Com_RigidBody */
 if (FAILED(CComposite::Add_Component(LEVEL_STATIC, TEXT("Prototype_Component_RigidBody"),
     TEXT("Com_RigidBody"), reinterpret_cast<CComponent**>(&m_pRigidBody), &RigidBodyDesc)))
@@ -144,6 +145,7 @@ RigidBodyDesc.eThisCollsion = ;
 RigidBodyDesc.eCollisionFlag = ;
 RigidBodyDesc.vDebugColor = ;
 RigidBodyDesc.pOwnerObject = this;
+RigidBodyDesc.pCollisionData = ;
 strcpy_s(RigidBodyDesc.szCollisionTag, MAX_PATH, 태그값을 넣어주세요);
 
 /* Com_RigidBody */
